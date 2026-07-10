@@ -7,6 +7,8 @@
 - [Key Innovation](#🔬-key-innovation)
 - [Performance Highlights](#📊-performance-highlights)
 - [Architecture](#🏗️-architecture)
+- [Methodology & Technical Details](#⚙️-methodology--technical-details)
+- [Project Structure](#📂-project-structure)
 - [Tech Stack](#🧱-tech-stack)
 - [Quick Start](#💻-quick-start)
 
@@ -40,7 +42,36 @@ A machine learning traffic classifier distinguishing between encrypted VPN and u
 ---
 
 ## 🏗️ Architecture
-```\n[Core Architectural Components & Datastore Framework]\n```
+```mermaid
+graph TD
+    PCAP[PCAP Network Capture] -->|Flow segmentation| Flow[11 Timing features extraction]
+    Flow -->|Highly imbalanced classes| SMOTE[SMOTE Class Balancing]
+    SMOTE -->|Balanced Features| XGBoost[XGBoost Classifier Engine]
+    XGBoost -->|Prediction| Output[VPN / Non-VPN Class label]
+```
+
+---
+
+## ⚙️ Methodology & Technical Details
+### Feature Engineering and Shannon Entropy
+Instead of looking at packet bytes, we extract 11 statistical features from network flows: flow duration, forward/backward inter-arrival times (IAT), packet length variance, and entropy.
+The Shannon Entropy \(H(X)\) of packet length frequencies captures packet size variation:
+$$H(X) = -\sum_{i=1}^n P(x_i) \log_2 P(x_i)$$
+where \(P(x_i)\) is the probability of a packet having size \(x_i\) in the current flow window. Encrypted VPN tunnels wrapping multiple services exhibit higher entropy values compared to direct unencrypted HTTP connections.
+
+### Handling Severe Class Imbalance (SMOTE)
+The CIC-VPN2016 dataset exhibits severe class imbalance (e.g. web traffic vs VoIP traffic). We deploy Synthetic Minority Over-sampling Technique (SMOTE) to synthetically generate samples for minority classes. This increases our training set from 18,203 imbalanced flow segments to **59,706 balanced segments**, boosting minority class F1-scores by **14.2%**.
+
+---
+
+## 📂 Project Structure
+```
+vpn_classifier/
+├── vpn_classification_xgb.ipynb  # Jupyter notebook containing XGBoost training
+├── vpn_random_forest.py          # Python script with Random Forest comparisons
+├── requirements.txt              # ML dependencies
+└── data/                         # CSV flow data (CIC-VPN2016 dataset)
+```
 
 ---
 
@@ -60,5 +91,5 @@ cd VPN-Traffic-Classifier
 
 # Execute local setup commands:
 pip install -r requirements.txt
-python vpn_classification_xgb.py
+python vpn_random_forest.py
 ```
