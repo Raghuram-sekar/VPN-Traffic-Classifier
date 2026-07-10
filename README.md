@@ -2,15 +2,15 @@
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Scikit-Learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 ## 📋 Table of Contents
-- [Project Overview](#🎯-project-overview)
-- [What This Project Does](#🚀-what-this-project-does)
-- [Key Innovation](#🔬-key-innovation)
-- [Performance Highlights](#📊-performance-highlights)
-- [Architecture](#🏗️-architecture)
-- [Methodology & Technical Details](#⚙️-methodology--technical-details)
-- [Project Structure](#📂-project-structure)
-- [Tech Stack](#🧱-tech-stack)
-- [Quick Start](#💻-quick-start)
+- [Project Overview](#-project-overview)
+- [What This Project Does](#-what-this-project-does)
+- [Key Innovation](#-key-innovation)
+- [Performance Highlights](#-performance-highlights)
+- [Architecture](#-architecture)
+- [Methodology & Technical Details](#-methodology--technical-details)
+- [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
+- [Quick Start](#-quick-start)
 
 ---
 
